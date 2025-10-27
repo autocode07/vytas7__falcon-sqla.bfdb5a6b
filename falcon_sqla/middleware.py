@@ -38,13 +38,13 @@ class Middleware:
         already present) by calling the
         :attr:`~.SessionOptions.request_id_func` function.
         """
-        if req.method not in self._options.no_session_methods:
-            req.context.session = self._manager.get_session(req, resp)
-            if (self._options.sticky_binds and
-                    not getattr(req.context, 'request_id', None)):
+        # Handle sticky_binds option
+        if self._options.sticky_binds:
+            if not hasattr(req.context, 'request_id'):
                 req.context.request_id = self._options.request_id_func()
-        else:
-            req.context.session = None
+    
+        # Create and store the session
+        req.context.session = self._manager.get_session(req, resp)
 
     def process_response(self, req, resp, resource, req_succeeded):
         """
