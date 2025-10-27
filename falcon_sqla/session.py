@@ -24,7 +24,7 @@ class RequestSession(sqlalchemy.orm.Session):
     """
 
     def __init__(self, *args, **kwargs):
-        self._manager_get_bind = kwargs.pop('_manager_get_bind', None)
+        """TODO: Implement this function"""
         super().__init__(*args, **kwargs)
 
     def get_bind(self, mapper=None, clause=None):
@@ -34,7 +34,9 @@ class RequestSession(sqlalchemy.orm.Session):
 
         This method is called by SQLAlchemy.
         """
-        if self._manager_get_bind:
-            return self._manager_get_bind(
-                session=self, mapper=mapper, clause=clause, **self.info)
-        return super().get_bind(mapper=mapper, clause=clause)
+        # Check if there's a manager with _manager_get_bind method available
+        if hasattr(self, '_manager') and hasattr(self._manager, '_manager_get_bind'):
+            return self._manager._manager_get_bind(mapper, clause)
+        
+        # Fall back to the default SQLAlchemy behavior
+        return super().get_bind(mapper, clause)
