@@ -44,7 +44,7 @@ class Middleware:
                     not getattr(req.context, 'request_id', None)):
                 req.context.request_id = self._options.request_id_func()
         else:
-            req.context.session = None
+            pass
 
     def process_response(self, req, resp, resource, req_succeeded):
         """
