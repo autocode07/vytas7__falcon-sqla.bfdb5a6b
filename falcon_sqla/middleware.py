@@ -24,8 +24,8 @@ class Middleware:
         manager (Manager): Manager instance to use in this middleware.
     """
     def __init__(self, manager):
-        self._manager = manager
-        self._options = manager.session_options
+        """TODO: Implement this function"""
+        self.manager = manager
 
     def process_request(self, req, resp):
         """
